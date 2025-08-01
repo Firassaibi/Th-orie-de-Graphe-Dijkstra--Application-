@@ -1,0 +1,3 @@
+# Ignorer les fichiers .o et .out
+obj/*
+*.out
