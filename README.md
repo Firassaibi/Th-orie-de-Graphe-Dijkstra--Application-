@@ -1,66 +1,18 @@
-# Projet TP9 - LIFAPC : Graphe d'une image contenant une forme 2D
+# Distance to a shape in a grayscale image
 
-Cette application permet de donner une l'image distant à partir d'une image contenant une forme noire sur fond blanc et d'autres fonctionnalités.
+This C++ coursework project treats a black shape on a white background as a graph problem. Given a pixel, the program follows a path to the nearest point of the shape. It can also save a grayscale distance map.
 
-## Fonctionnalités
+Try the [included 9 × 9 image](res/petitCarre.pgm). Its central 3 × 3 square is black. Projecting the top-left pixel `(0, 0)` onto that square gives `(3, 3)`.
 
-- **Charger une image** : Permet de charger une image au format PGM à partir d'un chemin donné.
-- **Sauvegarder une image** : Sauvegarde l'image actuelle dans un nouveau fichier.
-- **Calculer une image distante** : Génère une image de distance à partir de la forme de départ.
-- **Projeter un pixel sur une forme** : Effectue une projection d'un point donné sur une forme présente dans l'image.
-- **Union de deux images** : Combine deux images, calcule leur union, et permet de projetter un pixel sur cette union.
-- **Restaurer l'image d'origine** : Revient à l'image originale (inversée).
-- **Charger une nouvelle image** : Permet de remplacer l'image actuelle par une autre.
-- **Afficher l'image sur la console** : Permet d'avoir l'image distant en couleurs sur la console
+From the repository root, use GNU Make and a C++ compiler on Linux or WSL:
 
-Pour avoir l'image de distance en nuance grise vous devez ouvrir le fichier image 
-dans un editeur d'image externe.
-
-## Structure du projet
-
-- Dossier src : Contient les fichiers sources et .
-- Dossier obj : Contiennent les fichiers objets.
-- Dossirt res : Exemple d'image fournie.
-- FIchier Makefile
-- tp9.out : Le fichier éxecutable
-
-## Compilation et Exécution
-
-1. **Compilation** :
-
-Compilation à partir de la racine du projet :
-   ```bash
-   make
-   ```
-
-2. **Exécution** :
-
-Exécution à partir de la racine du projet :
-   ```bash
-   ./tp9.out
-   ```
-
-
-## Exemples d'utilisation
-
-Pour charger ou sauvegarder, il faut donner le chemin relatif ou physique du fichier.
-Exemple : res/petitCarre.pgm
-
-```txt
-==================== MENU ====================
-1. Sauvegarder l'image dans un fichier pgm
-2. Construction de l'image distant d'une forme
-3. Projection d'un pixel d'une image sur une forme
-4. Union de deux formes et projection d'un pixel sur cette union
-5. Remettre l'image d'origine (Inverse) 
-6. Charger une autre image
-7. Afficher l'image sur la console (couleur)
-0. Fermer le programme
+```sh
+make
+printf 'res/petitCarre.pgm\n3\n0\n0\n0\n' | ./tp9.out
 ```
 
-Exmple pour l'Union on fait 4 puis apres 1 pour sauvegarder ou 6 pour l'afficher.
+The input loads the image, selects projection (option 3), enters the two coordinates, and exits (option 0). For interactive use, run `./tp9.out` and enter the same image path. Option 2 builds the distance image and option 1 saves it as a PGM file.
 
-## Auteurs
+[graphe.cpp](src/graphe.cpp) starts Dijkstra's algorithm from every black pixel. Horizontal and vertical moves cost 2 and diagonal moves cost 3. The distance is a weighted grid distance. The image reader expects the plain-text P2 layout used by the example.
 
-- **SAIBI** Mohamed
-- **HAMIDOUNI** El-Kaim
+**Authors** — Mohamed SAIBI and El-Kaim HAMIDOUNI. [Course assignment](tp09Formes2D.pdf)
